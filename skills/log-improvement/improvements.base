@@ -1,0 +1,86 @@
+filters:
+  and:
+    - file.inFolder("Improvements")
+    - type == "improvement"
+formulas:
+  impact_rank: if(impact == "high", 1, if(impact == "medium", 2, 3))
+properties:
+  file.name:
+    displayName: Improvement
+  note.last_seen:
+    displayName: Last seen
+  note.occurrences:
+    displayName: Times seen
+views:
+  - type: table
+    name: Open
+    filters:
+      or:
+        - status == "open"
+        - status == "filed"
+    order:
+      - file.name
+      - impact
+      - kind
+      - area
+      - occurrences
+      - last_seen
+      - status
+      - ticket
+    sort:
+      - property: formula.impact_rank
+        direction: ASC
+      - property: occurrences
+        direction: DESC
+  - type: table
+    name: Recurring
+    filters:
+      and:
+        - occurrences >= 2
+        - or:
+            - status == "open"
+            - status == "filed"
+    order:
+      - file.name
+      - occurrences
+      - impact
+      - kind
+      - last_seen
+    sort:
+      - property: occurrences
+        direction: DESC
+  - type: table
+    name: By area
+    filters:
+      or:
+        - status == "open"
+        - status == "filed"
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - impact
+      - kind
+      - occurrences
+      - last_seen
+  - type: table
+    name: Rejected
+    filters:
+      and:
+        - status == "rejected"
+    order:
+      - file.name
+      - reason
+      - occurrences
+      - last_seen
+  - type: table
+    name: Fixed
+    filters:
+      and:
+        - status == "fixed"
+    order:
+      - file.name
+      - area
+      - ticket
+      - modified
