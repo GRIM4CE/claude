@@ -4,8 +4,8 @@
 # Allowed
 !/.gitignore
 !/CLAUDE.md
-!/settings.json
 !/skills/
+!/agents/
 
 # Never commit local/private variants even if added later
 settings.local.json
